@@ -16,7 +16,6 @@
       --text-main: #e5deec;
       --text-muted: #8e7f9e;
       --danger: #e06c75;
-      --ok: #7ec699;
     }
 
     * {
@@ -35,7 +34,6 @@
       flex-direction: column;
     }
 
-    /* Top Header */
     header.topbar {
       background-color: var(--bg-base);
       border-bottom: 1px solid #1f1826;
@@ -59,7 +57,6 @@
       justify-content: center;
       padding: 6px;
       border-radius: 8px;
-      transition: background 0.15s, color 0.15s;
     }
 
     .icon-btn:hover {
@@ -91,7 +88,6 @@
       font-size: 0.95rem;
       font-weight: 700;
       color: var(--text-muted);
-      letter-spacing: 0.3px;
       cursor: pointer;
     }
 
@@ -109,7 +105,6 @@
       cursor: pointer;
     }
 
-    /* Collapsible Search & Tab Drawer */
     .control-drawer {
       background-color: var(--bg-base);
       border-bottom: 1px solid var(--border-subtle);
@@ -140,11 +135,9 @@
       padding: 10px 6px;
       border-radius: 6px;
       font-size: 0.85rem;
-      font-weight: 500;
       cursor: pointer;
       text-align: center;
       line-height: 1.2;
-      transition: all 0.15s;
     }
 
     .tab-btn.active {
@@ -172,10 +165,6 @@
       outline: none;
     }
 
-    .search-input-group input::placeholder {
-      color: var(--text-muted);
-    }
-
     .tag-picker-btn {
       background: var(--bg-surface);
       border: none;
@@ -186,8 +175,6 @@
       display: flex;
       align-items: center;
       gap: 5px;
-      border-top-right-radius: 5px;
-      border-bottom-right-radius: 5px;
     }
 
     .tag-dropdown {
@@ -202,7 +189,6 @@
       border-radius: 6px;
       z-index: 70;
       display: none;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7);
     }
 
     .tag-dropdown.open {
@@ -219,11 +205,6 @@
       border-bottom: 1px solid rgba(255, 255, 255, 0.04);
     }
 
-    .tag-dropdown-item:hover {
-      background: var(--bg-surface-hover);
-      color: var(--accent-lavender-bright);
-    }
-
     .wide-action-btn {
       width: 100%;
       background: var(--bg-surface);
@@ -232,14 +213,8 @@
       padding: 10px;
       border-radius: 6px;
       font-size: 0.9rem;
-      font-weight: 500;
       cursor: pointer;
       text-align: center;
-      transition: background 0.15s;
-    }
-
-    .wide-action-btn:hover:not(:disabled) {
-      background: var(--bg-surface-hover);
     }
 
     .wide-action-btn:disabled {
@@ -256,7 +231,6 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 6px;
-      margin-top: 2px;
     }
 
     .util-btn {
@@ -267,15 +241,8 @@
       border-radius: 6px;
       font-size: 0.82rem;
       cursor: pointer;
-      text-align: center;
     }
 
-    .util-btn:hover {
-      color: var(--text-main);
-      background: var(--bg-surface);
-    }
-
-    /* Main Container */
     main {
       flex: 1;
       width: 100%;
@@ -283,7 +250,6 @@
       margin: 0 auto;
     }
 
-    /* Start Screen */
     .start-screen {
       padding: 36px 20px;
       max-width: 520px;
@@ -291,12 +257,6 @@
       display: flex;
       flex-direction: column;
       gap: 20px;
-    }
-
-    .start-title {
-      font-size: 1.05rem;
-      color: var(--text-main);
-      font-weight: 500;
     }
 
     .start-links {
@@ -311,13 +271,8 @@
     .start-links a {
       color: var(--accent-lavender);
       text-decoration: underline;
-      text-underline-offset: 3px;
       cursor: pointer;
       font-size: 0.95rem;
-    }
-
-    .start-links a:hover {
-      color: var(--accent-lavender-bright);
     }
 
     .tip-card {
@@ -338,19 +293,12 @@
       font-size: 0.9rem;
     }
 
-    .tip-header-left {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
     .tip-text {
       font-size: 0.88rem;
       color: #b7a8c7;
       line-height: 1.45;
     }
 
-    /* Feed View */
     .feed-status-bar {
       padding: 8px 14px;
       font-size: 0.78rem;
@@ -360,7 +308,6 @@
       align-items: center;
       background: #15101a;
       border-bottom: 1px solid #221a2b;
-      gap: 8px;
     }
 
     .feed-grid {
@@ -391,6 +338,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      min-height: 220px;
     }
 
     @media (min-width: 640px) {
@@ -451,12 +399,10 @@
       color: #120e16;
     }
 
-    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       background: rgba(8, 6, 10, 0.88);
-      backdrop-filter: blur(4px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -491,11 +437,6 @@
       margin-bottom: 14px;
     }
 
-    .modal-head h3 {
-      font-size: 1rem;
-      color: var(--text-main);
-    }
-
     .form-field {
       margin-bottom: 12px;
     }
@@ -517,11 +458,6 @@
       border-radius: 6px;
       font-size: 0.88rem;
       outline: none;
-    }
-
-    .form-field input:focus,
-    .form-field select:focus {
-      border-color: var(--accent-lavender);
     }
 
     .mode-switch {
@@ -576,6 +512,12 @@
       object-fit: contain;
     }
 
+    .viewer-media-box iframe {
+      width: 100%;
+      height: 55vh;
+      border: none;
+    }
+
     .tag-chips {
       display: flex;
       flex-wrap: wrap;
@@ -612,10 +554,9 @@
 </head>
 <body>
 
-  <!-- Top Bar -->
   <header class="topbar">
     <div class="topbar-left">
-      <button class="icon-btn" onclick="toggleDrawer()" title="Menu & Pencarian" aria-label="Menu">
+      <button class="icon-btn" onclick="toggleDrawer()" aria-label="Menu">
         <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
       </button>
       <div class="brand-label" onclick="showStartScreen()">booru<span>board</span></div>
@@ -623,16 +564,15 @@
 
     <div class="topbar-right">
       <span class="user-chip" id="headerUserBadge" onclick="openAccountModal()">Login</span>
-      <button class="icon-btn" onclick="toggleDrawer('search')" title="Cari">
+      <button class="icon-btn" onclick="toggleDrawer('search')">
         <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
       </button>
-      <button class="icon-btn" id="headerFavBtn" onclick="switchTab('saved')" title="Tersimpan">
+      <button class="icon-btn" id="headerFavBtn" onclick="switchTab('saved')">
         <svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
       </button>
     </div>
   </header>
 
-  <!-- Search & Navigation Drawer -->
   <section class="control-drawer" id="controlDrawer">
     <div class="tab-row">
       <button class="tab-btn active" data-tab="search" onclick="switchTab('search')">search</button>
@@ -643,7 +583,7 @@
 
     <div class="search-input-group">
       <input type="text" id="searchInput" placeholder="e.g: blue sky" />
-      <button type="button" class="tag-picker-btn" onclick="toggleTagDropdown()" title="Pilih Tag">
+      <button type="button" class="tag-picker-btn" onclick="toggleTagDropdown()">
         <span>▼</span>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82zM7 7a1.5 1.5 0 1 0 0 .01z"/></svg>
       </button>
@@ -660,11 +600,9 @@
     </div>
   </section>
 
-  <!-- Main Area -->
   <main>
-    <!-- Start View -->
     <section class="start-screen" id="startView">
-      <div class="start-title">to get started:</div>
+      <div style="font-size:1.05rem; font-weight:500;">to get started:</div>
       <ul class="start-links">
         <li><a onclick="switchTab('recent')">browse feed</a> / <a onclick="openRandomPost()">i'm feeling lucky</a></li>
         <li><a onclick="handlePostTrigger()">post photo or video (login required)</a></li>
@@ -676,21 +614,17 @@
 
       <div class="tip-card">
         <div class="tip-header">
-          <div class="tip-header-left">
-            <span>ⓘ</span>
-            <span>tip</span>
-          </div>
-          <button class="icon-btn" style="padding:2px;" onclick="nextTip()" title="Ganti Tip">
+          <span>ⓘ tip</span>
+          <button class="icon-btn" style="padding:2px;" onclick="nextTip()">
             <svg style="width:16px;height:16px;" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
           </button>
         </div>
         <div class="tip-text" id="tipText">
-          terhubung langsung ke Google Sheets API. klik browse feed untuk memuat data dari sheet.
+          upload lokal sekarang langsung tersimpan ke Google Drive dan link-nya dicatat ke Google Sheets (maks 10 MB).
         </div>
       </div>
     </section>
 
-    <!-- Feed View -->
     <section id="feedView" style="display:none;">
       <div class="feed-status-bar">
         <span id="feedStatusLabel">memuat data dari Google Sheets...</span>
@@ -703,7 +637,6 @@
     </section>
   </main>
 
-  <!-- Modal 1: Login / Account -->
   <div class="modal-backdrop" id="accountModal" onclick="if(event.target===this) closeModal('accountModal')">
     <div class="modal-card">
       <div class="modal-head">
@@ -712,8 +645,8 @@
       </div>
 
       <div id="loggedOutView">
-        <div class="notice-box" id="loginReasonBox">
-          🔒 <strong>Wajib Login:</strong> Masuk ke akun terlebih dahulu sebelum bisa memposting foto atau video.
+        <div class="notice-box">
+          🔒 <strong>Wajib Login:</strong> Masuk ke akun terlebih dahulu sebelum memposting foto atau video.
         </div>
         <form onsubmit="handleLoginSubmit(event)">
           <div class="form-field">
@@ -740,7 +673,6 @@
     </div>
   </div>
 
-  <!-- Modal 2: Upload Media (File Lokal Kompresi Otomatis atau Link URL) -->
   <div class="modal-backdrop" id="uploadModal" onclick="if(event.target===this) closeModal('uploadModal')">
     <div class="modal-card">
       <div class="modal-head">
@@ -749,20 +681,20 @@
       </div>
 
       <div class="mode-switch">
-        <button type="button" id="modeFileBtn" class="active" onclick="setUploadMode('file')">Upload File</button>
+        <button type="button" id="modeFileBtn" class="active" onclick="setUploadMode('file')">Upload File (Maks 10MB)</button>
         <button type="button" id="modeUrlBtn" onclick="setUploadMode('url')">Pakai Link URL</button>
       </div>
 
       <form id="uploadForm" onsubmit="handleMediaUpload(event)">
         <div id="fileInputGroup" class="form-field">
-          <label>File Foto / Video (foto otomatis dikompres agar muat di Google Sheets)</label>
+          <label>File Foto / Video (otomatis masuk ke Google Drive)</label>
           <input type="file" id="mediaInput" accept="image/*,video/*" />
         </div>
 
         <div id="urlInputGroup" style="display:none;">
           <div class="form-field">
-            <label>Direct Link Foto / Video (.jpg, .png, .mp4, dll.)</label>
-            <input type="url" id="mediaUrlInput" placeholder="https://example.com/media.mp4" />
+            <label>Direct Link Foto / Video (.jpg, .png, .mp4)</label>
+            <input type="url" id="mediaUrlInput" placeholder="https://example.com/gambar.jpg" />
           </div>
           <div class="form-field">
             <label>Tipe Media</label>
@@ -786,7 +718,6 @@
     </div>
   </div>
 
-  <!-- Modal 3: Post Detail Viewer -->
   <div class="modal-backdrop" id="viewerModal" onclick="if(event.target===this) closeModal('viewerModal')">
     <div class="modal-card viewer-card">
       <div class="modal-head">
@@ -804,13 +735,12 @@
 
       <div class="btn-row">
         <button class="wide-action-btn" style="flex:1;" id="viewerFavBtn">♡ Save</button>
-        <a class="wide-action-btn" style="flex:1; text-decoration:none;" id="viewerDownloadBtn" target="_blank" download="media">Buka / Unduh</a>
+        <a class="wide-action-btn" style="flex:1; text-decoration:none;" id="viewerDownloadBtn" target="_blank">Buka / Unduh</a>
         <button class="btn-danger" id="viewerDeleteBtn">Hapus</button>
       </div>
     </div>
   </div>
 
-  <!-- Modal 4: About / Help Info -->
   <div class="modal-backdrop" id="infoModal" onclick="if(event.target===this) closeModal('infoModal')">
     <div class="modal-card">
       <div class="modal-head">
@@ -822,127 +752,83 @@
   </div>
 
   <script>
-    // =========================================================================
-    // KONFIGURASI GOOGLE APPS SCRIPT (GOOGLE SHEETS API)
-    // =========================================================================
-    const GAS_API_URL = "https://script.google.com/macros/s/AKfycbw7C5bd07ZN3ltnucDkromZTsLXALM0RQNPKSsbZGFRUhxf3QySWISYBml_dnareojgvg/exec";
+    const GAS_API_URL = "https://script.google.com/macros/s/AKfycbzk9K1UwCt7V0jGAGDYoN_Jah-U9CIGBS4ugYrAfpPnPQvpJKSXXTT_uh3KQX8DH3nwvg/exec";
 
-    // =========================================================================
-    // 1. AUTH SERVICE (SIAP DISAMBUNGKAN KE SUPABASE / NETLIFY IDENTITY)
-    // =========================================================================
     const AuthService = {
       STORAGE_KEY: 'booruboard_user_session',
-
       getCurrentUser() {
         const raw = localStorage.getItem(this.STORAGE_KEY);
         return raw ? JSON.parse(raw) : null;
       },
-
       isLoggedIn() {
         return Boolean(this.getCurrentUser());
       },
-
-      async login(identifier, password) {
+      async login(identifier) {
         const username = identifier.includes('@') ? identifier.split('@')[0] : identifier;
-        const userObj = {
-          id: 'uid-' + Date.now(),
-          email: identifier,
-          username: username.trim()
-        };
+        const userObj = { id: 'uid-' + Date.now(), email: identifier, username: username.trim() };
         localStorage.setItem(this.STORAGE_KEY, JSON.stringify(userObj));
         return userObj;
       },
-
       async logout() {
         localStorage.removeItem(this.STORAGE_KEY);
       }
     };
 
-    // =========================================================================
-    // 2. MEDIA SERVICE (TERHUBUNG KE GOOGLE SHEETS WEB APP)
-    // =========================================================================
     const MediaService = {
-      CACHE_KEY: 'booruboard_sheets_cache',
-
       normalizeRow(item, idx) {
         const rawTags = Array.isArray(item.tags)
           ? item.tags
           : String(item.tags || 'untagged').split(/[\s,]+/).filter(Boolean);
 
+        const url = String(item.mediaUrl || item.url || '').trim();
+        const isVid = item.type === 'video' || Boolean(url.match(/\.(mp4|webm|ogg)$/i)) || url.includes('/preview');
+
         return {
           id: String(item.id || ('row-' + idx)),
           title: item.title || 'Untitled',
-          uploader: item.uploader || item.artist || 'anon',
-          type: (item.type === 'video' || String(item.mediaUrl || item.url || '').match(/\.(mp4|webm|ogg)$/i)) ? 'video' : 'image',
+          uploader: item.uploader || 'anon',
+          type: isVid ? 'video' : 'image',
           tags: rawTags.map(t => t.replace(/^#+/, '').toLowerCase()),
-          mediaUrl: item.mediaUrl || item.url || item.image || item.dataUrl || '',
+          mediaUrl: url,
           createdAt: Number(item.createdAt) || Date.now() - idx * 1000
         };
       },
 
       async getAll() {
-        try {
-          const res = await fetch(GAS_API_URL, { method: 'GET' });
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          const json = await res.json();
-
-          // Mendukung format array langsung [...] maupun objek { data: [...] } / { posts: [...] }
-          const rows = Array.isArray(json)
-            ? json
-            : (Array.isArray(json.data) ? json.data : (Array.isArray(json.posts) ? json.posts : []));
-
-          const normalized = rows
-            .map((r, i) => this.normalizeRow(r, i))
-            .filter(r => r.mediaUrl)
-            .sort((a, b) => b.createdAt - a.createdAt);
-
-          localStorage.setItem(this.CACHE_KEY, JSON.stringify(normalized));
-          return normalized;
-        } catch (err) {
-          console.warn('Gagal mengambil dari Google Sheets, memakai cache lokal:', err);
-          const cached = localStorage.getItem(this.CACHE_KEY);
-          return cached ? JSON.parse(cached) : [];
-        }
+        const res = await fetch(GAS_API_URL, { method: 'GET', redirect: 'follow' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const json = await res.json();
+        const rows = Array.isArray(json) ? json : (json.data || json.posts || []);
+        return rows
+          .map((r, i) => this.normalizeRow(r, i))
+          .filter(r => r.mediaUrl)
+          .sort((a, b) => b.createdAt - a.createdAt);
       },
 
-      async save(post) {
-        // Menggunakan text/plain agar Google Apps Script tidak memblokir preflight CORS
-        const payload = {
-          action: 'create',
-          id: post.id,
-          title: post.title,
-          uploader: post.uploader,
-          type: post.type,
-          tags: post.tags.join(','),
-          mediaUrl: post.mediaUrl,
-          createdAt: post.createdAt
-        };
-
+      async save(payload) {
         const res = await fetch(GAS_API_URL, {
           method: 'POST',
+          redirect: 'follow',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(payload)
         });
-
-        if (!res.ok) throw new Error('Gagal menyimpan ke Google Sheets');
-        return post;
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return await res.json();
       },
 
       async remove(id) {
         await fetch(GAS_API_URL, {
           method: 'POST',
+          redirect: 'follow',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({ action: 'delete', id })
         });
       }
     };
 
-    // =========================================================================
-    // 3. APP STATE & UI LOGIC
-    // =========================================================================
     const TIPS = [
-      'terhubung langsung ke Google Sheets API. klik browse feed untuk memuat data dari sheet.',
-      'untuk video atau file HD, gunakan tab "Pakai Link URL" agar tidak melebihi batas karakter sel Google Sheets.',
+      'upload lokal sekarang langsung tersimpan ke Google Drive dan link-nya dicatat ke Google Sheets (maks 10 MB).',
+      'pastikan link di mode "Pakai Link URL" berakhiran .jpg, .png, .webp, atau .mp4 agar bisa tampil langsung.',
       'klik tombol "sync" di bar atas feed untuk menarik postingan terbaru dari Google Sheets.'
     ];
 
@@ -956,36 +842,26 @@
     function syncAuthUI() {
       const user = AuthService.getCurrentUser();
       const badge = document.getElementById('headerUserBadge');
-      const loggedOutEl = document.getElementById('loggedOutView');
-      const loggedInEl = document.getElementById('loggedInView');
-
+      document.getElementById('loggedOutView').style.display = user ? 'none' : 'block';
+      document.getElementById('loggedInView').style.display = user ? 'block' : 'none';
       if (user) {
         badge.textContent = '@' + user.username;
-        loggedOutEl.style.display = 'none';
-        loggedInEl.style.display = 'block';
         document.getElementById('accountUserEmail').textContent = user.email;
       } else {
         badge.textContent = 'Login';
-        loggedOutEl.style.display = 'block';
-        loggedInEl.style.display = 'none';
       }
     }
 
     function handlePostTrigger() {
-      if (!AuthService.isLoggedIn()) {
-        openAccountModal();
-        return;
-      }
+      if (!AuthService.isLoggedIn()) return openAccountModal();
       openUploadModal();
     }
 
     async function handleLoginSubmit(e) {
       e.preventDefault();
       const idVal = document.getElementById('loginIdentifier').value.trim();
-      const passVal = document.getElementById('loginPassword').value;
-      if (!idVal || !passVal) return;
-
-      await AuthService.login(idVal, passVal);
+      if (!idVal) return;
+      await AuthService.login(idVal);
       syncAuthUI();
       closeModal('accountModal');
       openUploadModal();
@@ -1019,9 +895,7 @@
         showFeedView();
         renderFeed();
       }
-      if (closeAfter) {
-        document.getElementById('controlDrawer').classList.remove('open');
-      }
+      if (closeAfter) document.getElementById('controlDrawer').classList.remove('open');
     }
 
     function showStartScreen() {
@@ -1061,9 +935,7 @@
       const counts = {};
       posts.forEach(p => p.tags.forEach(t => counts[t] = (counts[t] || 0) + 1));
       const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 15);
-
-      const dd = document.getElementById('tagDropdown');
-      dd.innerHTML = sorted.map(([tag, count]) =>
+      document.getElementById('tagDropdown').innerHTML = sorted.map(([tag, count]) =>
         `<div class="tag-dropdown-item" onclick="selectDropdownTag('${tag}')">
           <span>${tag}</span><span style="color:var(--text-muted)">${count}</span>
         </div>`
@@ -1084,48 +956,19 @@
       document.getElementById('urlInputGroup').style.display = mode === 'url' ? 'block' : 'none';
     }
 
-    // Kompres gambar ke JPEG ringan (< 45KB) agar muat disimpan di sel Google Sheets (limit 50.000 karakter)
-    function compressImageToDataUrl(file, maxDim = 640, quality = 0.68) {
+    function fileToBase64Parts(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
-        reader.onload = (ev) => {
-          const img = new Image();
-          img.onload = () => {
-            let { width, height } = img;
-            if (width > maxDim || height > maxDim) {
-              if (width > height) {
-                height = Math.round((height * maxDim) / width);
-                width = maxDim;
-              } else {
-                width = Math.round((width * maxDim) / height);
-                height = maxDim;
-              }
-            }
-            const canvas = document.createElement('canvas');
-            canvas.width = width;
-            canvas.height = height;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, width, height);
-            resolve(canvas.toDataURL('image/jpeg', quality));
-          };
-          img.onerror = reject;
-          img.src = ev.target.result;
+        reader.onload = () => {
+          const result = String(reader.result);
+          const base64 = result.split(',')[1];
+          resolve({ base64, mimeType: file.type });
         };
         reader.onerror = reject;
         reader.readAsDataURL(file);
       });
     }
 
-    function fileToDataUrl(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result);
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
-    }
-
-    // Upload Photo / Video ke Google Sheets
     async function handleMediaUpload(e) {
       e.preventDefault();
       const user = AuthService.getCurrentUser();
@@ -1134,19 +977,23 @@
       const submitBtn = document.getElementById('submitPostBtn');
       const rawTitle = document.getElementById('titleInput').value.trim();
       const rawTags = document.getElementById('tagsInput').value;
-
-      const tags = [...new Set(
-        rawTags.split(/[\s,]+/).map(t => t.replace(/^#+/, '').toLowerCase()).filter(Boolean)
-      )];
+      const tags = [...new Set(rawTags.split(/[\s,]+/).map(t => t.replace(/^#+/, '').toLowerCase()).filter(Boolean))];
       if (!tags.length) tags.push('untagged');
 
-      let mediaUrl = '';
-      let mediaType = 'image';
-      let title = rawTitle;
+      const postId = 'p-' + Date.now();
+      const createdAt = Date.now();
 
       try {
         submitBtn.disabled = true;
-        submitBtn.textContent = 'Mengirim ke Google Sheets...';
+        submitBtn.textContent = 'Mengirim ke Google...';
+
+        let payload = {
+          action: 'create',
+          id: postId,
+          uploader: user.username,
+          tags: tags.join(','),
+          createdAt
+        };
 
         if (uploadMode === 'file') {
           const file = document.getElementById('mediaInput').files[0];
@@ -1154,57 +1001,40 @@
             alert('Pilih file foto atau video dulu.');
             return;
           }
-          const isImage = file.type.startsWith('image/');
+          if (file.size > 10 * 1024 * 1024) {
+            alert('Ukuran file maksimal 10 MB.');
+            return;
+          }
           const isVideo = file.type.startsWith('video/');
-          if (!isImage && !isVideo) {
-            alert('Hanya file foto dan video yang didukung.');
-            return;
-          }
+          const { base64, mimeType } = await fileToBase64Parts(file);
 
-          mediaType = isVideo ? 'video' : 'image';
-          if (!title) title = file.name.replace(/\.[^/.]+$/, '');
-
-          if (isImage) {
-            mediaUrl = await compressImageToDataUrl(file);
-          } else {
-            mediaUrl = await fileToDataUrl(file);
-          }
-
-          if (mediaUrl.length > 48000) {
-            alert('Ukuran file terlalu besar untuk sel Google Sheets (maks ~48KB setelah kompresi). Gunakan mode "Pakai Link URL" untuk video atau file besar.');
-            return;
-          }
+          payload.title = rawTitle || file.name.replace(/\.[^/.]+$/, '');
+          payload.type = isVideo ? 'video' : 'image';
+          payload.fileBase64 = base64;
+          payload.mimeType = mimeType;
+          payload.fileName = file.name;
         } else {
-          mediaUrl = document.getElementById('mediaUrlInput').value.trim();
-          mediaType = document.getElementById('mediaTypeSelect').value;
-          if (!mediaUrl) {
+          const urlVal = document.getElementById('mediaUrlInput').value.trim();
+          if (!urlVal) {
             alert('Masukkan URL foto atau video.');
             return;
           }
-          if (!title) title = 'Media ' + new Date().toLocaleTimeString('id-ID');
+          payload.title = rawTitle || ('Media ' + new Date().toLocaleTimeString('id-ID'));
+          payload.type = document.getElementById('mediaTypeSelect').value;
+          payload.mediaUrl = urlVal;
         }
 
-        const newPost = {
-          id: 'p-' + Date.now(),
-          title,
-          uploader: user.username,
-          type: mediaType,
-          tags,
-          mediaUrl,
-          createdAt: Date.now()
-        };
-
-        await MediaService.save(newPost);
-
-        // Optimistic update + sync ulang dari Sheets
-        posts.unshift(newPost);
-        document.getElementById('uploadForm').reset();
-        closeModal('uploadModal');
-        updateCountersAndTags();
-        switchTab('recent');
-        setTimeout(syncFromSheets, 1200);
+        const result = await MediaService.save(payload);
+        if (result && result.status === 'ok') {
+          document.getElementById('uploadForm').reset();
+          closeModal('uploadModal');
+          await syncFromSheets();
+          switchTab('recent');
+        } else {
+          alert('Respons tidak sesuai dari Google Apps Script: ' + JSON.stringify(result));
+        }
       } catch (err) {
-        alert('Error saat mengirim ke Google Sheets: ' + err.message);
+        alert('Gagal sinkron ke Google: ' + err.message + '\nPastikan Google Apps Script sudah di-deploy ulang dengan akses "Anyone".');
       } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = 'Kirim ke Google Sheets';
@@ -1214,16 +1044,20 @@
     async function syncFromSheets() {
       const label = document.getElementById('feedStatusLabel');
       if (label) label.textContent = 'menyinkronkan Google Sheets...';
-      posts = await MediaService.getAll();
-      updateCountersAndTags();
-      renderFeed();
+      try {
+        posts = await MediaService.getAll();
+        updateCountersAndTags();
+        renderFeed();
+      } catch (err) {
+        if (label) label.textContent = 'gagal memuat sheet: ' + err.message;
+      }
     }
 
     function renderFeed() {
       const grid = document.getElementById('feedGrid');
       const label = document.getElementById('feedStatusLabel');
 
-      let filtered = posts.filter(p => {
+      const filtered = posts.filter(p => {
         if (activeTab === 'saved' && !savedIds.has(p.id)) return false;
         if (!searchQuery) return true;
         return p.title.toLowerCase().includes(searchQuery) ||
@@ -1254,13 +1088,21 @@
           openViewer(post);
         };
 
+        const isDrivePreview = post.mediaUrl.includes('drive.google.com/file/d/') && post.mediaUrl.includes('/preview');
+        let thumbHtml = '';
+        if (post.type === 'video' && isDrivePreview) {
+          thumbHtml = `<div style="padding:24px; text-align:center; color:var(--accent-lavender-bright); font-size:0.85rem;">▶ VIDEO (Google Drive)<br><small style="color:var(--text-muted);">${post.title}</small></div>
+                       <span class="media-pill">▶ VIDEO</span>`;
+        } else if (post.type === 'video') {
+          thumbHtml = `<video src="${post.mediaUrl}" muted loop playsinline onmouseover="this.play()" onmouseout="this.pause()"></video>
+                       <span class="media-pill">▶ VIDEO</span>`;
+        } else {
+          thumbHtml = `<img src="${post.mediaUrl}" alt="${post.title}" loading="lazy" />`;
+        }
+
         item.innerHTML = `
-          ${post.type === 'video'
-            ? `<video src="${post.mediaUrl}" muted loop playsinline onmouseover="this.play()" onmouseout="this.pause()"></video>
-               <span class="media-pill">▶ VIDEO</span>`
-            : `<img src="${post.mediaUrl}" alt="${post.title}" loading="lazy" />`
-          }
-          <button class="quick-fav-btn ${isSaved ? 'saved' : ''}" onclick="toggleSave('${post.id}')" title="Simpan">
+          ${thumbHtml}
+          <button class="quick-fav-btn ${isSaved ? 'saved' : ''}" onclick="toggleSave('${post.id}')">
             ${isSaved ? '♥' : '♡'}
           </button>
         `;
@@ -1277,36 +1119,35 @@
 
     function openViewer(post) {
       const box = document.getElementById('viewerMediaBox');
-      box.innerHTML = post.type === 'video'
-        ? `<video src="${post.mediaUrl}" controls autoplay loop></video>`
-        : `<img src="${post.mediaUrl}" alt="${post.title}" />`;
+      const isDrivePreview = post.mediaUrl.includes('drive.google.com/file/d/') && post.mediaUrl.includes('/preview');
+
+      if (post.type === 'video' && isDrivePreview) {
+        box.innerHTML = `<iframe src="${post.mediaUrl}" allow="autoplay"></iframe>`;
+      } else if (post.type === 'video') {
+        box.innerHTML = `<video src="${post.mediaUrl}" controls autoplay loop></video>`;
+      } else {
+        box.innerHTML = `<img src="${post.mediaUrl}" alt="${post.title}" />`;
+      }
 
       document.getElementById('viewerTitle').textContent = post.title;
       document.getElementById('viewerUploader').textContent = '@' + post.uploader;
-
-      const chips = document.getElementById('viewerTagChips');
-      chips.innerHTML = post.tags.map(t =>
+      document.getElementById('viewerTagChips').innerHTML = post.tags.map(t =>
         `<span class="tag-chip" onclick="closeModal('viewerModal'); selectDropdownTag('${t}')">#${t}</span>`
       ).join('');
 
       const favBtn = document.getElementById('viewerFavBtn');
-      const updateFavLabel = () => {
-        favBtn.textContent = savedIds.has(post.id) ? '♥ Saved' : '♡ Save';
-      };
+      const updateFavLabel = () => { favBtn.textContent = savedIds.has(post.id) ? '♥ Saved' : '♡ Save'; };
       updateFavLabel();
       favBtn.onclick = () => { toggleSave(post.id); updateFavLabel(); };
 
       const dlBtn = document.getElementById('viewerDownloadBtn');
       dlBtn.href = post.mediaUrl;
-      dlBtn.download = `${post.title.replace(/\s+/g, '_')}.${post.type === 'video' ? 'mp4' : 'jpg'}`;
 
       document.getElementById('viewerDeleteBtn').onclick = async () => {
-        if (confirm('Kirim perintah hapus ke Google Sheets?')) {
+        if (confirm('Hapus postingan ini dari Google Sheets?')) {
           await MediaService.remove(post.id);
-          posts = posts.filter(p => p.id !== post.id);
           closeModal('viewerModal');
-          updateCountersAndTags();
-          renderFeed();
+          await syncFromSheets();
         }
       };
 
@@ -1314,12 +1155,8 @@
     }
 
     function openRandomPost() {
-      if (!posts.length) {
-        alert('Data dari Google Sheets masih kosong.');
-        return;
-      }
-      const random = posts[Math.floor(Math.random() * posts.length)];
-      openViewer(random);
+      if (!posts.length) return alert('Data dari Google Sheets masih kosong.');
+      openViewer(posts[Math.floor(Math.random() * posts.length)]);
     }
 
     function nextTip() {
@@ -1335,15 +1172,10 @@
     }
 
     function openInfoModal(type) {
-      const title = document.getElementById('infoModalTitle');
-      const body = document.getElementById('infoModalBody');
-      if (type === 'about') {
-        title.textContent = 'About BooruBoard';
-        body.innerHTML = 'Billboard media khusus <strong>Foto & Video</strong> yang terhubung ke Google Apps Script & Google Sheets API.';
-      } else {
-        title.textContent = 'Help';
-        body.innerHTML = '• Foto yang diupload dari galeri otomatis dikompres agar muat di sel Google Sheets.<br>• Untuk video atau file besar, pilih tab <strong>Pakai Link URL</strong> di form upload.';
-      }
+      document.getElementById('infoModalTitle').textContent = type === 'about' ? 'About BooruBoard' : 'Help';
+      document.getElementById('infoModalBody').innerHTML = type === 'about'
+        ? 'Billboard media Foto & Video yang tersinkron ke Google Drive dan Google Sheets.'
+        : '• Upload lokal otomatis disimpan ke folder BooruBoard_Uploads di Google Drive.<br>• Link yang dipakai di mode URL harus direct link media (.jpg, .png, .mp4).';
       document.getElementById('infoModal').classList.add('open');
     }
 
