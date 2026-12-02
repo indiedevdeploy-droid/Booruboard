@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BooruBoard — Media Billboard</title>
+  <style>
+    :root {
+      --bg-base: #120e16;
+      --bg-panel: #1b1521;
+      --bg-surface: #251d2e;
+      --bg-surface-hover: #31263d;
+      --border-subtle: #382c45;
+      --accent-lavender: #a882dd;
+      --accent-lavender-bright: #c39ef3;
+      --text-main: #e5deec;
+      --text-muted: #8e7f9e;
+      --danger: #e06c75;
+      --ok: #7ec699;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Header */
+    header.topbar {
+      background-color: var(--bg-base);
+      border-bottom: 1px solid #1f1826;
+      height: 54px;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 60;
+    }
+
+    .icon-btn {
+      background: transparent;
+      border: none;
+      color: var(--accent-lavender);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      border-radius: 8px;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-surface);
+      color: var(--accent-lavender-bright);
+    }
+
+    .icon-btn svg {
+      width: 24px;
+      height: 24px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .icon-btn.active-heart svg {
+      fill: var(--accent-lavender);
+    }
+
+    .topbar-left, .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-label {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.3px;
+      cursor: pointer;
+    }
+
+    .brand-label span {
+      color: var(--accent-lavender);
+    }
+
+    .user-chip {
+      font-size: 0.72rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--accent-lavender-bright);
+      padding: 3px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    /* Collapsible Search & Tab Drawer */
+    .control-drawer {
+      background-color: var(--bg-base);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 12px 14px 14px;
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      position: sticky;
+      top: 54px;
+      z-index: 55;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+    }
+
+    .control-drawer.open {
+      display: flex;
+    }
+
+    .tab-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .tab-btn {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      padding: 10px 6px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: center;
+      line-height: 1.2;
+      transition: all 0.15s;
+    }
+
+    .tab-btn.active {
+      background: var(--bg-surface-hover);
+      color: var(--text-main);
+      border-color: #4c3b5e;
+      font-weight: 600;
+    }
+
+    .search-input-group {
+      display: flex;
+      position: relative;
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      background: var(--bg-panel);
+    }
+
+    .search-input-group input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .search-input-group input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .tag-picker-btn {
+      background: var(--bg-surface);
+      border: none;
+      border-left: 1px solid var(--border-subtle);
+      color: var(--accent-lavender);
+      padding: 0 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      border-top-right-radius: 5px;
+      border-bottom-right-radius: 5px;
+    }
+
+    .tag-dropdown {
+      position: absolute;
+      top: calc(100% + 4px);
+      right: 0;
+      width: 240px;
+      max-height: 220px;
+      overflow-y: auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      z-index: 70;
+      display: none;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7);
+    }
+
+    .tag-dropdown.open {
+      display: block;
+    }
+
+    .tag-dropdown-item {
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .tag-dropdown-item:hover {
+      background: var(--bg-surface-hover);
+      color: var(--accent-lavender-bright);
+    }
+
+    .wide-action-btn {
+      width: 100%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      padding: 10px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: center;
+      transition: background 0.15s;
+    }
+
+    .wide-action-btn:hover:not(:disabled) {
+      background: var(--bg-surface-hover);
+    }
+
+    .wide-action-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .wide-action-btn.primary {
+      border-color: var(--accent-lavender);
+      color: var(--accent-lavender-bright);
+    }
+
+    .bottom-nav-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .util-btn {
+      background: var(--bg-panel);
+      border: 1px solid #2b2136;
+      color: var(--text-muted);
+      padding: 9px 4px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .util-btn:hover {
+      color: var(--text-main);
+      background: var(--bg-surface);
+    }
+
+    /* Main Container */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* Start Screen */
+    .start-screen {
+      padding: 36px 20px;
+      max-width: 520px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .start-title {
+      font-size: 1.05rem;
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    .start-links {
+      list-style: disc;
+      padding-left: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      color: var(--text-muted);
+    }
+
+    .start-links a {
+      color: var(--accent-lavender);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .start-links a:hover {
+      color: var(--accent-lavender-bright);
+    }
+
+    .tip-card {
+      background: var(--bg-panel);
+      border: 1px solid #2a2035;
+      border-radius: 6px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tip-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .tip-header-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tip-text {
+      font-size: 0.88rem;
+      color: #b7a8c7;
+      line-height: 1.45;
+    }
+
+    /* Feed View */
+    .feed-status-bar {
+      padding: 8px 14px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #15101a;
+      border-bottom: 1px solid #221a2b;
+      gap: 8px;
+    }
+
+    .feed-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2px;
+    }
+
+    @media (min-width: 640px) {
+      .feed-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        padding: 12px;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .feed-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .feed-item {
+      position: relative;
+      background: #0b080e;
+      cursor: pointer;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media (min-width: 640px) {
+      .feed-item {
+        border-radius: 8px;
+        aspect-ratio: 4 / 5;
+        border: 1px solid #241c2e;
+      }
+    }
+
+    .feed-item img,
+    .feed-item video {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+
+    @media (min-width: 640px) {
+      .feed-item img,
+      .feed-item video {
+        height: 100%;
+      }
+    }
+
+    .media-pill {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(18, 14, 22, 0.82);
+      color: var(--accent-lavender-bright);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 5px;
+      pointer-events: none;
+    }
+
+    .quick-fav-btn {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(18, 14, 22, 0.78);
+      border: 1px solid var(--border-subtle);
+      color: var(--accent-lavender);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .quick-fav-btn.saved {
+      background: var(--accent-lavender);
+      color: #120e16;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 6, 10, 0.88);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 14px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      width: 100%;
+      max-width: 460px;
+      padding: 18px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-card.viewer-card {
+      max-width: 860px;
+      padding: 14px;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-head h3 {
+      font-size: 1rem;
+      color: var(--text-main);
+    }
+
+    .form-field {
+      margin-bottom: 12px;
+    }
+
+    .form-field label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .form-field input,
+    .form-field select {
+      width: 100%;
+      background: var(--bg-base);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      padding: 9px 11px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .form-field input:focus,
+    .form-field select:focus {
+      border-color: var(--accent-lavender);
+    }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .mode-switch button {
+      background: var(--bg-base);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      padding: 8px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .mode-switch button.active {
+      background: var(--bg-surface-hover);
+      color: var(--accent-lavender-bright);
+      border-color: var(--accent-lavender);
+      font-weight: 600;
+    }
+
+    .notice-box {
+      background: rgba(168, 130, 221, 0.1);
+      border: 1px solid rgba(168, 130, 221, 0.3);
+      border-radius: 6px;
+      padding: 10px;
+      font-size: 0.8rem;
+      color: #d6c5eb;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    .viewer-media-box {
+      background: #09070c;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .viewer-media-box img,
+    .viewer-media-box video {
+      max-width: 100%;
+      max-height: 68vh;
+      object-fit: contain;
+    }
+
+    .tag-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 10px 0 14px;
+    }
+
+    .tag-chip {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--accent-lavender);
+      padding: 4px 9px;
+      border-radius: 5px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-danger {
+      background: rgba(224, 108, 117, 0.14);
+      border: 1px solid rgba(224, 108, 117, 0.4);
+      color: var(--danger);
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="icon-btn" onclick="toggleDrawer()" title="Menu & Pencarian" aria-label="Menu">
+        <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div class="brand-label" onclick="showStartScreen()">booru<span>board</span></div>
+    </div>
+
+    <div class="topbar-right">
+      <span class="user-chip" id="headerUserBadge" onclick="openAccountModal()">Login</span>
+      <button class="icon-btn" onclick="toggleDrawer('search')" title="Cari">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+      </button>
+      <button class="icon-btn" id="headerFavBtn" onclick="switchTab('saved')" title="Tersimpan">
+        <svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Search & Navigation Drawer -->
+  <section class="control-drawer" id="controlDrawer">
+    <div class="tab-row">
+      <button class="tab-btn active" data-tab="search" onclick="switchTab('search')">search</button>
+      <button class="tab-btn" data-tab="recent" onclick="switchTab('recent')">recent</button>
+      <button class="tab-btn" data-tab="saved" onclick="switchTab('saved')">saved</button>
+      <button class="tab-btn" data-tab="post" onclick="handlePostTrigger()">+ post<br><small id="totalPostCount">(0)</small></button>
+    </div>
+
+    <div class="search-input-group">
+      <input type="text" id="searchInput" placeholder="e.g: blue sky" />
+      <button type="button" class="tag-picker-btn" onclick="toggleTagDropdown()" title="Pilih Tag">
+        <span>▼</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82zM7 7a1.5 1.5 0 1 0 0 .01z"/></svg>
+      </button>
+      <div class="tag-dropdown" id="tagDropdown"></div>
+    </div>
+
+    <button class="wide-action-btn" onclick="executeSearch()">search</button>
+
+    <div class="bottom-nav-row">
+      <button class="util-btn" onclick="openInfoModal('about')">about</button>
+      <button class="util-btn" onclick="openInfoModal('help')">help</button>
+      <button class="util-btn" onclick="handlePostTrigger()">post</button>
+      <button class="util-btn" onclick="openAccountModal()">account</button>
+    </div>
+  </section>
+
+  <!-- Main Area -->
+  <main>
+    <!-- Start View -->
+    <section class="start-screen" id="startView">
+      <div class="start-title">to get started:</div>
+      <ul class="start-links">
+        <li><a onclick="switchTab('recent')">browse feed</a> / <a onclick="openRandomPost()">i'm feeling lucky</a></li>
+        <li><a onclick="handlePostTrigger()">post photo or video (login required)</a></li>
+        <li><a onclick="switchTab('saved')">view saved favorites</a></li>
+        <li><a onclick="openAccountModal()">account & login settings</a></li>
+      </ul>
+
+      <button class="wide-action-btn primary" onclick="handlePostTrigger()">+ posting foto / video baru</button>
+
+      <div class="tip-card">
+        <div class="tip-header">
+          <div class="tip-header-left">
+            <span>ⓘ</span>
+            <span>tip</span>
+          </div>
+          <button class="icon-btn" style="padding:2px;" onclick="nextTip()" title="Ganti Tip">
+            <svg style="width:16px;height:16px;" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          </button>
+        </div>
+        <div class="tip-text" id="tipText">
+          terhubung langsung ke Google Sheets API. klik browse feed untuk memuat data dari sheet.
+        </div>
+      </div>
+    </section>
+
+    <!-- Feed View -->
+    <section id="feedView" style="display:none;">
+      <div class="feed-status-bar">
+        <span id="feedStatusLabel">memuat data dari Google Sheets...</span>
+        <div style="display:flex; gap:12px;">
+          <a style="color:var(--accent-lavender); cursor:pointer;" onclick="syncFromSheets()">sync</a>
+          <a style="color:var(--accent-lavender); cursor:pointer;" onclick="resetSearch()">reset</a>
+        </div>
+      </div>
+      <div class="feed-grid" id="feedGrid"></div>
+    </section>
+  </main>
+
+  <!-- Modal 1: Login / Account -->
+  <div class="modal-backdrop" id="accountModal" onclick="if(event.target===this) closeModal('accountModal')">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Account & Login</h3>
+        <button class="icon-btn" onclick="closeModal('accountModal')">✕</button>
+      </div>
+
+      <div id="loggedOutView">
+        <div class="notice-box" id="loginReasonBox">
+          🔒 <strong>Wajib Login:</strong> Masuk ke akun terlebih dahulu sebelum bisa memposting foto atau video.
+        </div>
+        <form onsubmit="handleLoginSubmit(event)">
+          <div class="form-field">
+            <label>Email atau Username</label>
+            <input type="text" id="loginIdentifier" placeholder="contoh: tester@email.com" required />
+          </div>
+          <div class="form-field">
+            <label>Password</label>
+            <input type="password" id="loginPassword" placeholder="••••••••" required />
+          </div>
+          <button type="submit" class="wide-action-btn primary">Masuk / Login</button>
+        </form>
+      </div>
+
+      <div id="loggedInView" style="display:none;">
+        <div class="notice-box">
+          ✅ Login aktif sebagai <strong id="accountUserEmail">user</strong>
+        </div>
+        <div class="btn-row">
+          <button class="wide-action-btn primary" onclick="closeModal('accountModal'); openUploadModal();">+ Posting Foto / Video</button>
+          <button class="wide-action-btn" style="color:var(--danger);" onclick="handleLogout()">Logout</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Upload Media (File Lokal Kompresi Otomatis atau Link URL) -->
+  <div class="modal-backdrop" id="uploadModal" onclick="if(event.target===this) closeModal('uploadModal')">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Posting Foto / Video</h3>
+        <button class="icon-btn" onclick="closeModal('uploadModal')">✕</button>
+      </div>
+
+      <div class="mode-switch">
+        <button type="button" id="modeFileBtn" class="active" onclick="setUploadMode('file')">Upload File</button>
+        <button type="button" id="modeUrlBtn" onclick="setUploadMode('url')">Pakai Link URL</button>
+      </div>
+
+      <form id="uploadForm" onsubmit="handleMediaUpload(event)">
+        <div id="fileInputGroup" class="form-field">
+          <label>File Foto / Video (foto otomatis dikompres agar muat di Google Sheets)</label>
+          <input type="file" id="mediaInput" accept="image/*,video/*" />
+        </div>
+
+        <div id="urlInputGroup" style="display:none;">
+          <div class="form-field">
+            <label>Direct Link Foto / Video (.jpg, .png, .mp4, dll.)</label>
+            <input type="url" id="mediaUrlInput" placeholder="https://example.com/media.mp4" />
+          </div>
+          <div class="form-field">
+            <label>Tipe Media</label>
+            <select id="mediaTypeSelect">
+              <option value="image">Foto / Gambar</option>
+              <option value="video">Video</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label>Judul (opsional)</label>
+          <input type="text" id="titleInput" placeholder="e.g: Test Upload 01" maxlength="80" />
+        </div>
+        <div class="form-field">
+          <label>Tags (opsional, pisahkan spasi atau koma)</label>
+          <input type="text" id="tagsInput" placeholder="test blue_sky scenery" />
+        </div>
+        <button type="submit" id="submitPostBtn" class="wide-action-btn primary">Kirim ke Google Sheets</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 3: Post Detail Viewer -->
+  <div class="modal-backdrop" id="viewerModal" onclick="if(event.target===this) closeModal('viewerModal')">
+    <div class="modal-card viewer-card">
+      <div class="modal-head">
+        <h3 id="viewerTitle">Detail Media</h3>
+        <button class="icon-btn" onclick="closeModal('viewerModal')">✕</button>
+      </div>
+
+      <div class="viewer-media-box" id="viewerMediaBox"></div>
+
+      <div style="font-size:0.82rem; color:var(--text-muted);">
+        Diunggah oleh <strong style="color:var(--accent-lavender);" id="viewerUploader">@user</strong>
+      </div>
+
+      <div class="tag-chips" id="viewerTagChips"></div>
+
+      <div class="btn-row">
+        <button class="wide-action-btn" style="flex:1;" id="viewerFavBtn">♡ Save</button>
+        <a class="wide-action-btn" style="flex:1; text-decoration:none;" id="viewerDownloadBtn" target="_blank" download="media">Buka / Unduh</a>
+        <button class="btn-danger" id="viewerDeleteBtn">Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 4: About / Help Info -->
+  <div class="modal-backdrop" id="infoModal" onclick="if(event.target===this) closeModal('infoModal')">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="infoModalTitle">About</h3>
+        <button class="icon-btn" onclick="closeModal('infoModal')">✕</button>
+      </div>
+      <div id="infoModalBody" style="font-size:0.86rem; color:var(--text-muted); line-height:1.6;"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // KONFIGURASI GOOGLE APPS SCRIPT (GOOGLE SHEETS API)
+    // =========================================================================
+    const GAS_API_URL = "https://script.google.com/macros/s/AKfycbw7C5bd07ZN3ltnucDkromZTsLXALM0RQNPKSsbZGFRUhxf3QySWISYBml_dnareojgvg/exec";
+
+    // =========================================================================
+    // 1. AUTH SERVICE (SIAP DISAMBUNGKAN KE SUPABASE / NETLIFY IDENTITY)
+    // =========================================================================
+    const AuthService = {
+      STORAGE_KEY: 'booruboard_user_session',
+
+      getCurrentUser() {
+        const raw = localStorage.getItem(this.STORAGE_KEY);
+        return raw ? JSON.parse(raw) : null;
+      },
+
+      isLoggedIn() {
+        return Boolean(this.getCurrentUser());
+      },
+
+      async login(identifier, password) {
+        const username = identifier.includes('@') ? identifier.split('@')[0] : identifier;
+        const userObj = {
+          id: 'uid-' + Date.now(),
+          email: identifier,
+          username: username.trim()
+        };
+        localStorage.setItem(this.STORAGE_KEY, JSON.stringify(userObj));
+        return userObj;
+      },
+
+      async logout() {
+        localStorage.removeItem(this.STORAGE_KEY);
+      }
+    };
+
+    // =========================================================================
+    // 2. MEDIA SERVICE (TERHUBUNG KE GOOGLE SHEETS WEB APP)
+    // =========================================================================
+    const MediaService = {
+      CACHE_KEY: 'booruboard_sheets_cache',
+
+      normalizeRow(item, idx) {
+        const rawTags = Array.isArray(item.tags)
+          ? item.tags
+          : String(item.tags || 'untagged').split(/[\s,]+/).filter(Boolean);
+
+        return {
+          id: String(item.id || ('row-' + idx)),
+          title: item.title || 'Untitled',
+          uploader: item.uploader || item.artist || 'anon',
+          type: (item.type === 'video' || String(item.mediaUrl || item.url || '').match(/\.(mp4|webm|ogg)$/i)) ? 'video' : 'image',
+          tags: rawTags.map(t => t.replace(/^#+/, '').toLowerCase()),
+          mediaUrl: item.mediaUrl || item.url || item.image || item.dataUrl || '',
+          createdAt: Number(item.createdAt) || Date.now() - idx * 1000
+        };
+      },
+
+      async getAll() {
+        try {
+          const res = await fetch(GAS_API_URL, { method: 'GET' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const json = await res.json();
+
+          // Mendukung format array langsung [...] maupun objek { data: [...] } / { posts: [...] }
+          const rows = Array.isArray(json)
+            ? json
+            : (Array.isArray(json.data) ? json.data : (Array.isArray(json.posts) ? json.posts : []));
+
+          const normalized = rows
+            .map((r, i) => this.normalizeRow(r, i))
+            .filter(r => r.mediaUrl)
+            .sort((a, b) => b.createdAt - a.createdAt);
+
+          localStorage.setItem(this.CACHE_KEY, JSON.stringify(normalized));
+          return normalized;
+        } catch (err) {
+          console.warn('Gagal mengambil dari Google Sheets, memakai cache lokal:', err);
+          const cached = localStorage.getItem(this.CACHE_KEY);
+          return cached ? JSON.parse(cached) : [];
+        }
+      },
+
+      async save(post) {
+        // Menggunakan text/plain agar Google Apps Script tidak memblokir preflight CORS
+        const payload = {
+          action: 'create',
+          id: post.id,
+          title: post.title,
+          uploader: post.uploader,
+          type: post.type,
+          tags: post.tags.join(','),
+          mediaUrl: post.mediaUrl,
+          createdAt: post.createdAt
+        };
+
+        const res = await fetch(GAS_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+
+        if (!res.ok) throw new Error('Gagal menyimpan ke Google Sheets');
+        return post;
+      },
+
+      async remove(id) {
+        await fetch(GAS_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'delete', id })
+        });
+      }
+    };
+
+    // =========================================================================
+    // 3. APP STATE & UI LOGIC
+    // =========================================================================
+    const TIPS = [
+      'terhubung langsung ke Google Sheets API. klik browse feed untuk memuat data dari sheet.',
+      'untuk video atau file HD, gunakan tab "Pakai Link URL" agar tidak melebihi batas karakter sel Google Sheets.',
+      'klik tombol "sync" di bar atas feed untuk menarik postingan terbaru dari Google Sheets.'
+    ];
+
+    let tipIndex = 0;
+    let posts = [];
+    let savedIds = new Set(JSON.parse(localStorage.getItem('booruboard_saved') || '[]'));
+    let activeTab = 'search';
+    let searchQuery = '';
+    let uploadMode = 'file';
+
+    function syncAuthUI() {
+      const user = AuthService.getCurrentUser();
+      const badge = document.getElementById('headerUserBadge');
+      const loggedOutEl = document.getElementById('loggedOutView');
+      const loggedInEl = document.getElementById('loggedInView');
+
+      if (user) {
+        badge.textContent = '@' + user.username;
+        loggedOutEl.style.display = 'none';
+        loggedInEl.style.display = 'block';
+        document.getElementById('accountUserEmail').textContent = user.email;
+      } else {
+        badge.textContent = 'Login';
+        loggedOutEl.style.display = 'block';
+        loggedInEl.style.display = 'none';
+      }
+    }
+
+    function handlePostTrigger() {
+      if (!AuthService.isLoggedIn()) {
+        openAccountModal();
+        return;
+      }
+      openUploadModal();
+    }
+
+    async function handleLoginSubmit(e) {
+      e.preventDefault();
+      const idVal = document.getElementById('loginIdentifier').value.trim();
+      const passVal = document.getElementById('loginPassword').value;
+      if (!idVal || !passVal) return;
+
+      await AuthService.login(idVal, passVal);
+      syncAuthUI();
+      closeModal('accountModal');
+      openUploadModal();
+    }
+
+    async function handleLogout() {
+      await AuthService.logout();
+      syncAuthUI();
+      closeModal('accountModal');
+    }
+
+    function toggleDrawer(forceTab) {
+      const drawer = document.getElementById('controlDrawer');
+      if (forceTab) {
+        drawer.classList.add('open');
+        switchTab(forceTab, false);
+        document.getElementById('searchInput').focus();
+      } else {
+        drawer.classList.toggle('open');
+      }
+    }
+
+    function switchTab(tabName, closeAfter = false) {
+      activeTab = tabName;
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+      document.getElementById('headerFavBtn').classList.toggle('active-heart', tabName === 'saved');
+
+      if (tabName === 'recent' || tabName === 'saved') {
+        showFeedView();
+        renderFeed();
+      }
+      if (closeAfter) {
+        document.getElementById('controlDrawer').classList.remove('open');
+      }
+    }
+
+    function showStartScreen() {
+      document.getElementById('startView').style.display = 'flex';
+      document.getElementById('feedView').style.display = 'none';
+      document.getElementById('controlDrawer').classList.remove('open');
+    }
+
+    function showFeedView() {
+      document.getElementById('startView').style.display = 'none';
+      document.getElementById('feedView').style.display = 'block';
+    }
+
+    function executeSearch() {
+      searchQuery = document.getElementById('searchInput').value.trim().toLowerCase();
+      showFeedView();
+      renderFeed();
+      document.getElementById('controlDrawer').classList.remove('open');
+    }
+
+    function resetSearch() {
+      searchQuery = '';
+      document.getElementById('searchInput').value = '';
+      activeTab = 'recent';
+      renderFeed();
+    }
+
+    document.getElementById('searchInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') executeSearch();
+    });
+
+    function toggleTagDropdown() {
+      document.getElementById('tagDropdown').classList.toggle('open');
+    }
+
+    function updateTagDropdown() {
+      const counts = {};
+      posts.forEach(p => p.tags.forEach(t => counts[t] = (counts[t] || 0) + 1));
+      const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 15);
+
+      const dd = document.getElementById('tagDropdown');
+      dd.innerHTML = sorted.map(([tag, count]) =>
+        `<div class="tag-dropdown-item" onclick="selectDropdownTag('${tag}')">
+          <span>${tag}</span><span style="color:var(--text-muted)">${count}</span>
+        </div>`
+      ).join('') || '<div class="tag-dropdown-item">belum ada tag</div>';
+    }
+
+    function selectDropdownTag(tag) {
+      document.getElementById('searchInput').value = tag;
+      document.getElementById('tagDropdown').classList.remove('open');
+      executeSearch();
+    }
+
+    function setUploadMode(mode) {
+      uploadMode = mode;
+      document.getElementById('modeFileBtn').classList.toggle('active', mode === 'file');
+      document.getElementById('modeUrlBtn').classList.toggle('active', mode === 'url');
+      document.getElementById('fileInputGroup').style.display = mode === 'file' ? 'block' : 'none';
+      document.getElementById('urlInputGroup').style.display = mode === 'url' ? 'block' : 'none';
+    }
+
+    // Kompres gambar ke JPEG ringan (< 45KB) agar muat disimpan di sel Google Sheets (limit 50.000 karakter)
+    function compressImageToDataUrl(file, maxDim = 640, quality = 0.68) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxDim || height > maxDim) {
+              if (width > height) {
+                height = Math.round((height * maxDim) / width);
+                width = maxDim;
+              } else {
+                width = Math.round((width * maxDim) / height);
+                height = maxDim;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function fileToDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // Upload Photo / Video ke Google Sheets
+    async function handleMediaUpload(e) {
+      e.preventDefault();
+      const user = AuthService.getCurrentUser();
+      if (!user) return handlePostTrigger();
+
+      const submitBtn = document.getElementById('submitPostBtn');
+      const rawTitle = document.getElementById('titleInput').value.trim();
+      const rawTags = document.getElementById('tagsInput').value;
+
+      const tags = [...new Set(
+        rawTags.split(/[\s,]+/).map(t => t.replace(/^#+/, '').toLowerCase()).filter(Boolean)
+      )];
+      if (!tags.length) tags.push('untagged');
+
+      let mediaUrl = '';
+      let mediaType = 'image';
+      let title = rawTitle;
+
+      try {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Mengirim ke Google Sheets...';
+
+        if (uploadMode === 'file') {
+          const file = document.getElementById('mediaInput').files[0];
+          if (!file) {
+            alert('Pilih file foto atau video dulu.');
+            return;
+          }
+          const isImage = file.type.startsWith('image/');
+          const isVideo = file.type.startsWith('video/');
+          if (!isImage && !isVideo) {
+            alert('Hanya file foto dan video yang didukung.');
+            return;
+          }
+
+          mediaType = isVideo ? 'video' : 'image';
+          if (!title) title = file.name.replace(/\.[^/.]+$/, '');
+
+          if (isImage) {
+            mediaUrl = await compressImageToDataUrl(file);
+          } else {
+            mediaUrl = await fileToDataUrl(file);
+          }
+
+          if (mediaUrl.length > 48000) {
+            alert('Ukuran file terlalu besar untuk sel Google Sheets (maks ~48KB setelah kompresi). Gunakan mode "Pakai Link URL" untuk video atau file besar.');
+            return;
+          }
+        } else {
+          mediaUrl = document.getElementById('mediaUrlInput').value.trim();
+          mediaType = document.getElementById('mediaTypeSelect').value;
+          if (!mediaUrl) {
+            alert('Masukkan URL foto atau video.');
+            return;
+          }
+          if (!title) title = 'Media ' + new Date().toLocaleTimeString('id-ID');
+        }
+
+        const newPost = {
+          id: 'p-' + Date.now(),
+          title,
+          uploader: user.username,
+          type: mediaType,
+          tags,
+          mediaUrl,
+          createdAt: Date.now()
+        };
+
+        await MediaService.save(newPost);
+
+        // Optimistic update + sync ulang dari Sheets
+        posts.unshift(newPost);
+        document.getElementById('uploadForm').reset();
+        closeModal('uploadModal');
+        updateCountersAndTags();
+        switchTab('recent');
+        setTimeout(syncFromSheets, 1200);
+      } catch (err) {
+        alert('Error saat mengirim ke Google Sheets: ' + err.message);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Kirim ke Google Sheets';
+      }
+    }
+
+    async function syncFromSheets() {
+      const label = document.getElementById('feedStatusLabel');
+      if (label) label.textContent = 'menyinkronkan Google Sheets...';
+      posts = await MediaService.getAll();
+      updateCountersAndTags();
+      renderFeed();
+    }
+
+    function renderFeed() {
+      const grid = document.getElementById('feedGrid');
+      const label = document.getElementById('feedStatusLabel');
+
+      let filtered = posts.filter(p => {
+        if (activeTab === 'saved' && !savedIds.has(p.id)) return false;
+        if (!searchQuery) return true;
+        return p.title.toLowerCase().includes(searchQuery) ||
+               p.uploader.toLowerCase().includes(searchQuery) ||
+               p.tags.some(t => t.includes(searchQuery));
+      });
+
+      label.textContent = activeTab === 'saved'
+        ? `saved (${filtered.length})`
+        : searchQuery
+          ? `search: "${searchQuery}" (${filtered.length})`
+          : `google sheets feed (${filtered.length})`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div style="padding:40px 20px; text-align:center; color:var(--text-muted); grid-column:1/-1;">
+          belum ada foto atau video di sheet ini.
+        </div>`;
+        return;
+      }
+
+      grid.innerHTML = '';
+      filtered.forEach(post => {
+        const isSaved = savedIds.has(post.id);
+        const item = document.createElement('div');
+        item.className = 'feed-item';
+        item.onclick = (e) => {
+          if (e.target.closest('.quick-fav-btn')) return;
+          openViewer(post);
+        };
+
+        item.innerHTML = `
+          ${post.type === 'video'
+            ? `<video src="${post.mediaUrl}" muted loop playsinline onmouseover="this.play()" onmouseout="this.pause()"></video>
+               <span class="media-pill">▶ VIDEO</span>`
+            : `<img src="${post.mediaUrl}" alt="${post.title}" loading="lazy" />`
+          }
+          <button class="quick-fav-btn ${isSaved ? 'saved' : ''}" onclick="toggleSave('${post.id}')" title="Simpan">
+            ${isSaved ? '♥' : '♡'}
+          </button>
+        `;
+        grid.appendChild(item);
+      });
+    }
+
+    function toggleSave(id) {
+      if (savedIds.has(id)) savedIds.delete(id);
+      else savedIds.add(id);
+      localStorage.setItem('booruboard_saved', JSON.stringify([...savedIds]));
+      renderFeed();
+    }
+
+    function openViewer(post) {
+      const box = document.getElementById('viewerMediaBox');
+      box.innerHTML = post.type === 'video'
+        ? `<video src="${post.mediaUrl}" controls autoplay loop></video>`
+        : `<img src="${post.mediaUrl}" alt="${post.title}" />`;
+
+      document.getElementById('viewerTitle').textContent = post.title;
+      document.getElementById('viewerUploader').textContent = '@' + post.uploader;
+
+      const chips = document.getElementById('viewerTagChips');
+      chips.innerHTML = post.tags.map(t =>
+        `<span class="tag-chip" onclick="closeModal('viewerModal'); selectDropdownTag('${t}')">#${t}</span>`
+      ).join('');
+
+      const favBtn = document.getElementById('viewerFavBtn');
+      const updateFavLabel = () => {
+        favBtn.textContent = savedIds.has(post.id) ? '♥ Saved' : '♡ Save';
+      };
+      updateFavLabel();
+      favBtn.onclick = () => { toggleSave(post.id); updateFavLabel(); };
+
+      const dlBtn = document.getElementById('viewerDownloadBtn');
+      dlBtn.href = post.mediaUrl;
+      dlBtn.download = `${post.title.replace(/\s+/g, '_')}.${post.type === 'video' ? 'mp4' : 'jpg'}`;
+
+      document.getElementById('viewerDeleteBtn').onclick = async () => {
+        if (confirm('Kirim perintah hapus ke Google Sheets?')) {
+          await MediaService.remove(post.id);
+          posts = posts.filter(p => p.id !== post.id);
+          closeModal('viewerModal');
+          updateCountersAndTags();
+          renderFeed();
+        }
+      };
+
+      document.getElementById('viewerModal').classList.add('open');
+    }
+
+    function openRandomPost() {
+      if (!posts.length) {
+        alert('Data dari Google Sheets masih kosong.');
+        return;
+      }
+      const random = posts[Math.floor(Math.random() * posts.length)];
+      openViewer(random);
+    }
+
+    function nextTip() {
+      tipIndex = (tipIndex + 1) % TIPS.length;
+      document.getElementById('tipText').textContent = TIPS[tipIndex];
+    }
+
+    function openAccountModal() { syncAuthUI(); document.getElementById('accountModal').classList.add('open'); }
+    function openUploadModal() { document.getElementById('uploadModal').classList.add('open'); }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+      if (id === 'viewerModal') document.getElementById('viewerMediaBox').innerHTML = '';
+    }
+
+    function openInfoModal(type) {
+      const title = document.getElementById('infoModalTitle');
+      const body = document.getElementById('infoModalBody');
+      if (type === 'about') {
+        title.textContent = 'About BooruBoard';
+        body.innerHTML = 'Billboard media khusus <strong>Foto & Video</strong> yang terhubung ke Google Apps Script & Google Sheets API.';
+      } else {
+        title.textContent = 'Help';
+        body.innerHTML = '• Foto yang diupload dari galeri otomatis dikompres agar muat di sel Google Sheets.<br>• Untuk video atau file besar, pilih tab <strong>Pakai Link URL</strong> di form upload.';
+      }
+      document.getElementById('infoModal').classList.add('open');
+    }
+
+    function updateCountersAndTags() {
+      document.getElementById('totalPostCount').textContent = `(${posts.length})`;
+      updateTagDropdown();
+    }
+
+    (async function boot() {
+      syncAuthUI();
+      await syncFromSheets();
+    })();
+  </script>
+</body>
+</html>
